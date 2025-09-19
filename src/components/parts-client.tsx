@@ -82,6 +82,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
   }, [parts, searchTerm, sortConfig]);
 
   const headers: { key: SortKey; label: string }[] = [
+    { key: "type", label: "النوع" },
     { key: "name", label: "اسم القطعة" },
     { key: "brand", label: "الماركة" },
     { key: "origin", label: "بلد المنشأ" },
@@ -130,13 +131,14 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
           </TableHeader>
           <TableBody>
             {filteredAndSortedParts.map((part) => (
-              <TableRow key={part.id} className={cn(part.quantity < 10 && "bg-destructive/10")}>
+              <TableRow key={part.id} className={cn(part.quantity <= 2 && "bg-destructive/10")}>
+                <TableCell>{part.type}</TableCell>
                 <TableCell>{part.name}</TableCell>
                 <TableCell>{part.brand}</TableCell>
                 <TableCell>{part.origin}</TableCell>
                 <TableCell>{part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
                 <TableCell>
-                  <Badge variant={part.quantity < 10 ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
+                  <Badge variant={part.quantity <= 2 ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
                 </TableCell>
                 <TableCell>
                   <Button variant="ghost" size="icon" onClick={() => handleEdit(part)}>
@@ -152,14 +154,15 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
       {/* Mobile Card View */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:hidden">
         {filteredAndSortedParts.map((part) => (
-          <Card key={part.id} className={cn("shadow-lg", part.quantity < 10 && "border-destructive")}>
+          <Card key={part.id} className={cn("shadow-lg", part.quantity <= 2 && "border-destructive")}>
             <CardHeader>
               <CardTitle className="flex justify-between items-start">
                 {part.name}
-                <Badge variant={part.quantity < 10 ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
+                <Badge variant={part.quantity <= 2 ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm">
+                <p><span className="font-semibold text-muted-foreground">النوع:</span> {part.type}</p>
                 <p><span className="font-semibold text-muted-foreground">الماركة:</span> {part.brand}</p>
                 <p><span className="font-semibold text-muted-foreground">المنشأ:</span> {part.origin}</p>
                 <p><span className="font-semibold text-muted-foreground">السعر:</span> {part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</p>

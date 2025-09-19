@@ -27,6 +27,7 @@ import {
 } from "@/components/ui/form";
 
 const formSchema = z.object({
+  type: z.string().min(2, { message: "يجب أن يكون النوع حرفين على الأقل." }),
   name: z.string().min(2, { message: "يجب أن يكون الاسم حرفين على الأقل." }),
   brand: z.string().min(2, { message: "يجب أن تكون الماركة حرفين على الأقل." }),
   origin: z.string().min(2, { message: "يجب أن يكون بلد المنشأ حرفين على الأقل." }),
@@ -47,6 +48,7 @@ export function PartFormModal({ isOpen, onClose, onSave, part }: PartFormModalPr
   const form = useForm<PartFormValues>({
     resolver: zodResolver(formSchema),
     defaultValues: {
+      type: "",
       name: "",
       brand: "",
       origin: "",
@@ -60,6 +62,7 @@ export function PartFormModal({ isOpen, onClose, onSave, part }: PartFormModalPr
       form.reset(part);
     } else {
       form.reset({
+        type: "",
         name: "",
         brand: "",
         origin: "",
@@ -84,6 +87,19 @@ export function PartFormModal({ isOpen, onClose, onSave, part }: PartFormModalPr
         </DialogHeader>
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4 py-4">
+            <FormField
+              control={form.control}
+              name="type"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>النوع</FormLabel>
+                  <FormControl>
+                    <Input placeholder="فلتر" {...field} />
+                  </FormControl>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
             <FormField
               control={form.control}
               name="name"
