@@ -4,8 +4,9 @@ import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { UploadCloud, FileCheck2 } from "lucide-react";
+import { UploadCloud, FileCheck2, List } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion";
 
 export default function UploadPage() {
   const [file, setFile] = useState<File | null>(null);
@@ -42,7 +43,7 @@ export default function UploadPage() {
 
   return (
     <div className="container flex items-center justify-center min-h-[calc(100vh-10rem)]">
-      <Card className="w-full max-w-md shadow-2xl">
+      <Card className="w-full max-w-lg shadow-2xl">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl font-bold text-shadow">رفع ملف CSV</CardTitle>
           <CardDescription>
@@ -74,6 +75,32 @@ export default function UploadPage() {
               <Input id="dropzone-file" type="file" className="hidden" accept=".csv" onChange={handleFileChange} />
             </label>
           </div>
+
+          <Accordion type="single" collapsible className="w-full">
+            <AccordionItem value="item-1">
+              <AccordionTrigger>
+                <div className="flex items-center gap-2">
+                  <List className="h-4 w-4" />
+                  <span>تعليمات تنسيق ملف CSV</span>
+                </div>
+              </AccordionTrigger>
+              <AccordionContent>
+                <div className="prose prose-sm text-muted-foreground p-2 bg-background rounded-md">
+                  <p>يجب أن يحتوي ملف CSV على الأعمدة التالية بالترتيب:</p>
+                  <ol className="list-decimal list-inside space-y-1 mt-2">
+                    <li><code className="font-mono p-1 bg-muted rounded">type</code> (نص): نوع قطعة الغيار (مثال: فلتر، فرامل).</li>
+                    <li><code className="font-mono p-1 bg-muted rounded">name</code> (نص): اسم قطعة الغيار (مثال: فلتر زيت المحرك).</li>
+                    <li><code className="font-mono p-1 bg-muted rounded">brand</code> (نص): ماركة قطعة الغيار (مثال: بوش).</li>
+                    <li><code className="font-mono p-1 bg-muted rounded">origin</code> (نص): بلد المنشأ (مثال: ألمانيا).</li>
+                    <li><code className="font-mono p-1 bg-muted rounded">price</code> (رقم): سعر قطعة الغيار.</li>
+                    <li><code className="font-mono p-1 bg-muted rounded">quantity</code> (رقم): الكمية المتوفرة.</li>
+                  </ol>
+                  <p className="mt-2">يجب أن يكون السطر الأول من الملف هو سطر الرأس الذي يحتوي على أسماء الأعمدة هذه.</p>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          </Accordion>
+
           <Button onClick={handleUpload} disabled={!file || isUploading} className="w-full">
             {isUploading ? "جاري الرفع..." : "رفع الملف"}
           </Button>

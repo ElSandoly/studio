@@ -7,3 +7,13 @@ export type CarPart = {
   price: number;
   quantity: number;
 };
+
+export type Sale = {
+    id: number;
+    partId: number;
+    partName: string;
+    quantity: number;
+    pricePerUnit: number;
+    totalPrice: number;
+    date: Date;
+}

@@ -1,15 +1,28 @@
 "use client";
 
 import { useState, useMemo, type FC } from "react";
-import type { CarPart } from "@/lib/types";
+import type { CarPart, Sale } from "@/lib/types";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Card, CardContent, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
-import { PlusCircle, ArrowUpDown, Edit, Search } from "lucide-react";
+import { PlusCircle, ArrowUpDown, Edit, Search, ShoppingCart, Minus, Plus } from "lucide-react";
 import { PartFormModal } from "./part-form-modal";
 import { cn } from "@/lib/utils";
 import { Badge } from "./ui/badge";
+import { useToast } from "@/hooks/use-toast";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
+import { salesData } from "@/lib/data";
 
 type SortKey = keyof CarPart;
 
@@ -19,10 +32,14 @@ interface PartsClientProps {
 
 const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
   const [parts, setParts] = useState<CarPart[]>(initialParts);
+  const [sales, setSales] = useState<Sale[]>(salesData);
   const [searchTerm, setSearchTerm] = useState("");
   const [sortConfig, setSortConfig] = useState<{ key: SortKey; direction: "ascending" | "descending" } | null>({ key: "name", direction: "ascending" });
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingPart, setEditingPart] = useState<CarPart | null>(null);
+  const [salePart, setSalePart] = useState<CarPart | null>(null);
+  const [saleQuantity, setSaleQuantity] = useState(1);
+  const { toast } = useToast();
 
   const handleAdd = () => {
     setEditingPart(null);
@@ -35,14 +52,57 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
   };
 
   const handleSave = (partData: Omit<CarPart, "id">, id?: number) => {
-    if (id) {
-      setParts(parts.map((p) => (p.id === id ? { ...partData, id } : p)));
+    if (id !== undefined) {
+      setParts(parts.map((p) => (p.id === id ? { ...p, ...partData } : p)));
+      toast({ title: "نجاح", description: "تم تحديث قطعة الغيار بنجاح." });
     } else {
-      const newId = Math.max(...parts.map((p) => p.id)) + 1;
+      const newId = Math.max(0, ...parts.map((p) => p.id)) + 1;
       setParts([...parts, { ...partData, id: newId }]);
+      toast({ title: "نجاح", description: "تمت إضافة قطعة غيار جديدة." });
     }
     setIsModalOpen(false);
   };
+
+  const handleOpenSaleDialog = (part: CarPart) => {
+    setSalePart(part);
+    setSaleQuantity(1);
+  };
+
+  const handleConfirmSale = () => {
+    if (!salePart) return;
+
+    if (saleQuantity > salePart.quantity) {
+      toast({
+        title: "خطأ في الكمية",
+        description: "الكمية المطلوبة للبيع أكبر من الكمية المتوفرة.",
+        variant: "destructive",
+      });
+      return;
+    }
+
+    // Update part quantity
+    setParts(parts.map(p => p.id === salePart.id ? { ...p, quantity: p.quantity - saleQuantity } : p));
+
+    // Add to sales record
+    const newSale: Sale = {
+      id: Math.max(0, ...sales.map(s => s.id)) + 1,
+      partId: salePart.id,
+      partName: salePart.name,
+      quantity: saleQuantity,
+      pricePerUnit: salePart.price,
+      totalPrice: salePart.price * saleQuantity,
+      date: new Date(),
+    };
+    setSales([...sales, newSale]);
+
+    toast({
+      title: "تم البيع بنجاح!",
+      description: `تم بيع ${saleQuantity} من ${salePart.name}.`,
+    });
+
+    setSalePart(null);
+  };
+
 
   const requestSort = (key: SortKey) => {
     let direction: "ascending" | "descending" = "ascending";
@@ -90,6 +150,8 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
     { key: "quantity", label: "الكمية" },
   ];
 
+  const LOW_STOCK_THRESHOLD = 5;
+
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
@@ -126,23 +188,26 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
                   </Button>
                 </TableHead>
               ))}
-              <TableHead>تعديل</TableHead>
+              <TableHead>إجراءات</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {filteredAndSortedParts.map((part) => (
-              <TableRow key={part.id} className={cn(part.quantity <= 2 && "bg-destructive/10")}>
+              <TableRow key={part.id} className={cn(part.quantity <= LOW_STOCK_THRESHOLD && "bg-destructive/10")}>
                 <TableCell>{part.type}</TableCell>
                 <TableCell>{part.name}</TableCell>
                 <TableCell>{part.brand}</TableCell>
                 <TableCell>{part.origin}</TableCell>
                 <TableCell>{part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
                 <TableCell>
-                  <Badge variant={part.quantity <= 2 ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
+                  <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
                 </TableCell>
-                <TableCell>
-                  <Button variant="ghost" size="icon" onClick={() => handleEdit(part)}>
+                <TableCell className="flex gap-1">
+                  <Button variant="ghost" size="icon" onClick={() => handleEdit(part)} title="تعديل">
                     <Edit className="h-4 w-4" />
+                  </Button>
+                  <Button variant="ghost" size="icon" onClick={() => handleOpenSaleDialog(part)} title="بيع" disabled={part.quantity === 0}>
+                    <ShoppingCart className="h-4 w-4 text-primary" />
                   </Button>
                 </TableCell>
               </TableRow>
@@ -154,22 +219,25 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
       {/* Mobile Card View */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:hidden">
         {filteredAndSortedParts.map((part) => (
-          <Card key={part.id} className={cn("shadow-lg", part.quantity <= 2 && "border-destructive")}>
+          <Card key={part.id} className={cn("shadow-lg flex flex-col", part.quantity <= LOW_STOCK_THRESHOLD && "border-destructive")}>
             <CardHeader>
               <CardTitle className="flex justify-between items-start">
                 {part.name}
-                <Badge variant={part.quantity <= 2 ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
+                <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
               </CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-2 text-sm">
+            <CardContent className="grid gap-2 text-sm flex-grow">
                 <p><span className="font-semibold text-muted-foreground">النوع:</span> {part.type}</p>
                 <p><span className="font-semibold text-muted-foreground">الماركة:</span> {part.brand}</p>
                 <p><span className="font-semibold text-muted-foreground">المنشأ:</span> {part.origin}</p>
                 <p><span className="font-semibold text-muted-foreground">السعر:</span> {part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</p>
             </CardContent>
-            <CardFooter>
+            <CardFooter className="flex gap-2">
               <Button variant="outline" className="w-full" onClick={() => handleEdit(part)}>
                 <Edit className="ml-2 h-4 w-4" /> تعديل
+              </Button>
+              <Button className="w-full" onClick={() => handleOpenSaleDialog(part)} disabled={part.quantity === 0}>
+                <ShoppingCart className="ml-2 h-4 w-4" /> بيع
               </Button>
             </CardFooter>
           </Card>
@@ -190,6 +258,41 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
         onSave={handleSave}
         part={editingPart}
       />
+      
+      <AlertDialog open={!!salePart} onOpenChange={(open) => !open && setSalePart(null)}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>تسجيل عملية بيع</AlertDialogTitle>
+            <AlertDialogDescription>
+              أدخل الكمية المباعة من "{salePart?.name}". الكمية المتوفرة: {salePart?.quantity}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="flex items-center justify-center gap-4 py-4">
+            <Button size="icon" variant="outline" onClick={() => setSaleQuantity(q => Math.max(1, q - 1))}>
+              <Minus className="h-4 w-4" />
+            </Button>
+            <Input
+              type="number"
+              className="w-20 text-center text-lg"
+              value={saleQuantity}
+              onChange={(e) => setSaleQuantity(Math.max(1, parseInt(e.target.value) || 1))}
+              min="1"
+              max={salePart?.quantity}
+            />
+            <Button size="icon" variant="outline" onClick={() => setSaleQuantity(q => Math.min(salePart?.quantity || 1, q + 1))}>
+              <Plus className="h-4 w-4" />
+            </Button>
+          </div>
+          <div className="text-center font-bold text-lg">
+            الإجمالي: {(salePart?.price ?? 0 * saleQuantity).toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
+          </div>
+          <AlertDialogFooter>
+            <AlertDialogCancel>إلغاء</AlertDialogCancel>
+            <AlertDialogAction onClick={handleConfirmSale}>تأكيد البيع</AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
     </div>
   );
 };
