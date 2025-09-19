@@ -9,7 +9,7 @@ import { Cairo } from "next/font/google";
 
 
 export const metadata: Metadata = {
-  title: "مخزون سيارتي",
+  title: "شركة الحاج احمد الصندولى",
   description: "إدارة مخزون قطع غيار السيارات",
 };
 

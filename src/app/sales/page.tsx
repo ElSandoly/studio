@@ -48,7 +48,7 @@ export default function SalesPage() {
             placeholder="ابحث في المبيعات..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-full bg-secondary text-secondary-foreground pl-10 md:w-64 lg:w-80"
+            className="w-full rounded-full bg-secondary pl-10 md:w-64 lg:w-80"
             dir="rtl"
           />
         </div>

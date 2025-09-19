@@ -25,7 +25,7 @@ export default function Header() {
           <div className="bg-primary text-primary-foreground p-2 rounded-lg">
             <Car className="h-6 w-6" />
           </div>
-          <span className="text-lg hidden sm:inline-block">مخزون سيارتي</span>
+          <span className="text-lg hidden sm:inline-block font-headline">شركة الحاج احمد الصندولى</span>
         </Link>
         
         {/* Desktop Navigation */}
@@ -58,7 +58,7 @@ export default function Header() {
                 <div className="bg-primary text-primary-foreground p-2 rounded-lg">
                   <Car className="h-6 w-6" />
                 </div>
-                <span className="text-lg">مخزون سيارتي</span>
+                <span className="text-lg font-headline">شركة الحاج احمد الصندولى</span>
               </Link>
               <nav className="flex flex-col gap-2">
                 {navLinks.map((link) => (
