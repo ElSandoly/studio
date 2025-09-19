@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Car, Wrench, Menu, ShoppingCart, Settings, Upload, GanttChartSquare } from "lucide-react";
+import { PackageSearch, Wrench, Menu, ShoppingCart, Settings, Upload } from "lucide-react";
 import { Button } from "./ui/button";
 import { Sheet, SheetContent, SheetTrigger, SheetClose } from "./ui/sheet";
 import { usePathname } from 'next/navigation'
@@ -23,7 +23,7 @@ export default function Header() {
       <div className="container flex h-16 max-w-screen-2xl items-center">
         <Link href="/" className="flex items-center gap-2 font-bold text-shadow mr-4">
           <div className="bg-primary text-primary-foreground p-2 rounded-lg">
-            <Car className="h-6 w-6" />
+            <PackageSearch className="h-6 w-6" />
           </div>
           <span className="text-lg hidden sm:inline-block font-headline">شركة الحاج احمد الصندولى</span>
         </Link>
@@ -56,7 +56,7 @@ export default function Header() {
             <SheetContent side="right" className="w-[280px]">
              <Link href="/" className="flex items-center gap-2 font-bold text-shadow mb-8">
                 <div className="bg-primary text-primary-foreground p-2 rounded-lg">
-                  <Car className="h-6 w-6" />
+                  <PackageSearch className="h-6 w-6" />
                 </div>
                 <span className="text-lg font-headline">شركة الحاج احمد الصندولى</span>
               </Link>
