@@ -13,7 +13,7 @@ import { useToast } from '@/hooks/use-toast';
 export default function LoginPage() {
   const router = useRouter();
   const { toast } = useToast();
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
 
@@ -24,7 +24,7 @@ export default function LoginPage() {
     // This is where you would add your authentication logic with MongoDB.
     // For now, we'll simulate a successful login for demonstration.
     setTimeout(() => {
-      if (email && password) {
+      if (username && password) {
         toast({
           title: "تم تسجيل الدخول بنجاح",
           description: "مرحباً بك مجدداً!",
@@ -33,7 +33,7 @@ export default function LoginPage() {
       } else {
         toast({
           title: "خطأ في تسجيل الدخول",
-          description: "الرجاء إدخال البريد الإلكتروني وكلمة المرور.",
+          description: "الرجاء إدخال اسم المستخدم وكلمة المرور.",
           variant: "destructive",
         });
       }
@@ -54,16 +54,16 @@ export default function LoginPage() {
         <form onSubmit={handleLogin}>
           <CardContent className="space-y-6">
             <div className="space-y-2">
-              <Label htmlFor="email">البريد الإلكتروني</Label>
+              <Label htmlFor="username">اسم المستخدم</Label>
               <Input
-                id="email"
-                type="email"
-                placeholder="user@example.com"
+                id="username"
+                type="text"
+                placeholder="اسم المستخدم"
                 required
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                dir="ltr"
-                className="text-left"
+                value={username}
+                onChange={(e) => setUsername(e.target.value)}
+                dir="rtl"
+                className="text-right"
               />
             </div>
             <div className="space-y-2">
