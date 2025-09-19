@@ -41,6 +41,15 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
   const [saleQuantity, setSaleQuantity] = useState(1);
   const { toast } = useToast();
 
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('ar-EG', {
+      style: 'currency',
+      currency: 'EGP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount).replace('ج.م.', 'ج');
+  };
+
   const handleAdd = () => {
     setEditingPart(null);
     setIsModalOpen(true);
@@ -198,7 +207,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
                 <TableCell>{part.name}</TableCell>
                 <TableCell>{part.brand}</TableCell>
                 <TableCell>{part.origin}</TableCell>
-                <TableCell>{part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                <TableCell className="font-semibold text-primary">{formatCurrency(part.price)}</TableCell>
                 <TableCell>
                   <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
                 </TableCell>
@@ -230,7 +239,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
                 <p><span className="font-semibold text-muted">النوع:</span> {part.type}</p>
                 <p><span className="font-semibold text-muted">الماركة:</span> {part.brand}</p>
                 <p><span className="font-semibold text-muted">المنشأ:</span> {part.origin}</p>
-                <p className="text-lg font-bold mt-2">{part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</p>
+                <p className="text-lg font-bold mt-2 text-primary">{formatCurrency(part.price)}</p>
             </CardContent>
             <CardFooter className="flex gap-2 bg-secondary/30 p-2 m-2 rounded-lg">
               <Button variant="ghost" className="w-full" onClick={() => handleEdit(part)}>
@@ -284,7 +293,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
             </Button>
           </div>
           <div className="text-center font-bold text-xl text-primary">
-            الإجمالي: {(salePart?.price ?? 0 * saleQuantity).toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
+            الإجمالي: {formatCurrency((salePart?.price ?? 0) * saleQuantity)}
           </div>
           <AlertDialogFooter>
             <AlertDialogCancel>إلغاء</AlertDialogCancel>
@@ -298,3 +307,5 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
 };
 
 export default PartsClient;
+
+    

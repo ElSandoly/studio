@@ -18,6 +18,15 @@ export default function SalesPage() {
   const [parts, setParts] = useState<CarPart[]>(carPartsData);
   const [searchTerm, setSearchTerm] = useState('');
 
+  const formatCurrency = (amount: number) => {
+    return new Intl.NumberFormat('ar-EG', {
+      style: 'currency',
+      currency: 'EGP',
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount).replace('ج.م.', 'ج');
+  };
+
   const filteredSales = useMemo(() => {
     return sales.filter(sale =>
       sale.partName.toLowerCase().includes(searchTerm.toLowerCase())
@@ -62,7 +71,7 @@ export default function SalesPage() {
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
-              {totalRevenue.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
+              {formatCurrency(totalRevenue)}
             </div>
             <p className="text-xs text-muted-foreground">من {totalSales} عملية بيع</p>
           </CardContent>
@@ -107,8 +116,8 @@ export default function SalesPage() {
                 <TableCell className="hidden sm:table-cell text-center">
                     <Badge variant="secondary" className="text-sm">{sale.quantity}</Badge>
                 </TableCell>
-                <TableCell className="hidden md:table-cell">{sale.pricePerUnit.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
-                <TableCell className="font-semibold text-primary">{sale.totalPrice.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</TableCell>
+                <TableCell className="hidden md:table-cell">{formatCurrency(sale.pricePerUnit)}</TableCell>
+                <TableCell className="font-semibold text-primary">{formatCurrency(sale.totalPrice)}</TableCell>
                 <TableCell className="text-right text-muted">{format(sale.date, "d MMMM yyyy, h:mm a", { locale: ar })}</TableCell>
               </TableRow>
             ))}
@@ -126,3 +135,5 @@ export default function SalesPage() {
     </div>
   );
 }
+
+    
