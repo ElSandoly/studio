@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
 import { Toaster } from "@/components/ui/toaster";
-import { Cairo } from "next/font/google";
+import { Tajawal } from "next/font/google";
 
 
 export const metadata: Metadata = {
@@ -13,10 +13,10 @@ export const metadata: Metadata = {
   description: "إدارة مخزون قطع غيار السيارات",
 };
 
-const cairo = Cairo({
+const tajawal = Tajawal({
   subsets: ['arabic'],
   weight: ['400', '700'],
-  variable: '--font-cairo',
+  variable: '--font-tajawal',
 });
 
 export default function RootLayout({
@@ -31,7 +31,7 @@ export default function RootLayout({
       <body
         className={cn(
           "min-h-screen bg-background font-body antialiased",
-          cairo.variable
+          tajawal.variable
         )}
       >
         <ThemeProvider

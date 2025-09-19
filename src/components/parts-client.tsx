@@ -235,7 +235,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
                 <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
               </CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-2 text-sm flex-grow">
+            <CardContent className="grid gap-2 text-base flex-grow">
                 <p><span className="font-semibold text-muted">النوع:</span> {part.type}</p>
                 <p><span className="font-semibold text-muted">الماركة:</span> {part.brand}</p>
                 <p><span className="font-semibold text-muted">المنشأ:</span> {part.origin}</p>
@@ -307,5 +307,3 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
 };
 
 export default PartsClient;
-
-    

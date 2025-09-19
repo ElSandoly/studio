@@ -66,34 +66,34 @@ export default function SalesPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">إجمالي الإيرادات</CardTitle>
+            <CardTitle className="text-base font-medium">إجمالي الإيرادات</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">
               {formatCurrency(totalRevenue)}
             </div>
-            <p className="text-xs text-muted-foreground">من {totalSales} عملية بيع</p>
+            <p className="text-sm text-muted-foreground">من {totalSales} عملية بيع</p>
           </CardContent>
         </Card>
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">إجمالي القطع المباعة</CardTitle>
+            <CardTitle className="text-base font-medium">إجمالي القطع المباعة</CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalItemsSold}</div>
-            <p className="text-xs text-muted-foreground">في جميع المبيعات التي تم تصفيتها</p>
+            <p className="text-sm text-muted-foreground">في جميع المبيعات التي تم تصفيتها</p>
           </CardContent>
         </Card>
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-sm font-medium">عدد المبيعات</CardTitle>
+            <CardTitle className="text-base font-medium">عدد المبيعات</CardTitle>
             <Tag className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
             <div className="text-2xl font-bold">{totalSales}</div>
-            <p className="text-xs text-muted-foreground">إجمالي عدد المعاملات</p>
+            <p className="text-sm text-muted-foreground">إجمالي عدد المعاملات</p>
           </CardContent>
         </Card>
       </div>
@@ -114,7 +114,7 @@ export default function SalesPage() {
               <TableRow key={sale.id} className="hover:bg-accent/50">
                 <TableCell className="font-medium">{sale.partName}</TableCell>
                 <TableCell className="hidden sm:table-cell text-center">
-                    <Badge variant="secondary" className="text-sm">{sale.quantity}</Badge>
+                    <Badge variant="secondary" className="text-base">{sale.quantity}</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{formatCurrency(sale.pricePerUnit)}</TableCell>
                 <TableCell className="font-semibold text-primary">{formatCurrency(sale.totalPrice)}</TableCell>
@@ -135,5 +135,3 @@ export default function SalesPage() {
     </div>
   );
 }
-
-    
