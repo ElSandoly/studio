@@ -49,7 +49,7 @@ export default function SalesPage() {
   return (
     <div className="container mx-auto py-10">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-8">
-        <h1 className="text-3xl font-bold text-shadow">سجل المبيعات</h1>
+        <h1 className="text-4xl font-bold text-shadow">سجل المبيعات</h1>
         <div className="relative w-full md:w-auto">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -57,7 +57,7 @@ export default function SalesPage() {
             placeholder="ابحث في المبيعات..."
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            className="w-full rounded-full bg-secondary pl-10 md:w-64 lg:w-80"
+            className="w-full rounded-full bg-secondary pl-10 md:w-64 lg:w-80 placeholder:text-white dark:placeholder:text-white text-lg"
             dir="rtl"
           />
         </div>
@@ -66,34 +66,34 @@ export default function SalesPage() {
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3 mb-8">
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">إجمالي الإيرادات</CardTitle>
+            <CardTitle className="text-lg font-medium">إجمالي الإيرادات</CardTitle>
             <TrendingUp className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">
+            <div className="text-3xl font-bold">
               {formatCurrency(totalRevenue)}
             </div>
-            <p className="text-sm text-muted-foreground">من {totalSales} عملية بيع</p>
+            <p className="text-base text-muted-foreground">من {totalSales} عملية بيع</p>
           </CardContent>
         </Card>
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">إجمالي القطع المباعة</CardTitle>
+            <CardTitle className="text-lg font-medium">إجمالي القطع المباعة</CardTitle>
             <Package className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalItemsSold}</div>
-            <p className="text-sm text-muted-foreground">في جميع المبيعات التي تم تصفيتها</p>
+            <div className="text-3xl font-bold">{totalItemsSold}</div>
+            <p className="text-base text-muted-foreground">في جميع المبيعات التي تم تصفيتها</p>
           </CardContent>
         </Card>
         <Card className="shadow-md transition-shadow hover:shadow-lg">
           <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-2">
-            <CardTitle className="text-base font-medium">عدد المبيعات</CardTitle>
+            <CardTitle className="text-lg font-medium">عدد المبيعات</CardTitle>
             <Tag className="h-4 w-4 text-muted-foreground" />
           </CardHeader>
           <CardContent>
-            <div className="text-2xl font-bold">{totalSales}</div>
-            <p className="text-sm text-muted-foreground">إجمالي عدد المعاملات</p>
+            <div className="text-3xl font-bold">{totalSales}</div>
+            <p className="text-base text-muted-foreground">إجمالي عدد المعاملات</p>
           </CardContent>
         </Card>
       </div>
@@ -114,21 +114,21 @@ export default function SalesPage() {
               <TableRow key={sale.id} className="hover:bg-accent/50">
                 <TableCell className="font-medium">{sale.partName}</TableCell>
                 <TableCell className="hidden sm:table-cell text-center">
-                    <Badge variant="secondary" className="text-base">{sale.quantity}</Badge>
+                    <Badge variant="secondary" className="text-lg">{sale.quantity}</Badge>
                 </TableCell>
                 <TableCell className="hidden md:table-cell">{formatCurrency(sale.pricePerUnit)}</TableCell>
                 <TableCell className="font-semibold text-primary">{formatCurrency(sale.totalPrice)}</TableCell>
-                <TableCell className="text-right text-muted">{format(sale.date, "d MMMM yyyy, h:mm a", { locale: ar })}</TableCell>
+                <TableCell className="text-right text-muted-foreground">{format(sale.date, "d MMMM yyyy, h:mm a", { locale: ar })}</TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
          {filteredSales.length === 0 && (
             <div className="text-center py-16">
-              <p className="text-muted-foreground mb-2">
+              <p className="text-muted-foreground mb-2 text-lg">
                 {searchTerm ? "لم يتم العثور على مبيعات مطابقة." : "لا توجد سجلات مبيعات حتى الآن."}
               </p>
-              <Search className="mx-auto h-8 w-8 text-muted-foreground/50" />
+              <Search className="mx-auto h-10 w-10 text-muted-foreground/50" />
             </div>
           )}
       </Card>

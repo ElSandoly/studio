@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo, type FC } from "react";
@@ -164,7 +165,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
   return (
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-        <h1 className="text-3xl font-bold text-shadow">قائمة قطع الغيار</h1>
+        <h1 className="text-4xl font-bold text-shadow">قائمة قطع الغيار</h1>
         <div className="flex w-full md:w-auto items-center gap-2">
           <div className="relative flex-1 md:flex-none">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
@@ -173,11 +174,11 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
               placeholder="ابحث عن قطعة..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-full bg-secondary pl-10 md:w-64 lg:w-80"
+              className="w-full rounded-full bg-secondary pl-10 md:w-64 lg:w-80 placeholder:text-white dark:placeholder:text-white text-lg"
               dir="rtl"
             />
           </div>
-          <Button onClick={handleAdd} className="rounded-full shadow-lg">
+          <Button onClick={handleAdd} className="rounded-full shadow-lg text-lg">
             <PlusCircle className="ml-2 h-4 w-4" />
             إضافة قطعة
           </Button>
@@ -191,7 +192,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
             <TableRow>
               {headers.map((header) => (
                 <TableHead key={header.key}>
-                  <Button variant="ghost" onClick={() => requestSort(header.key)}>
+                  <Button variant="ghost" onClick={() => requestSort(header.key)} className="text-lg">
                     {header.label}
                     <ArrowUpDown className="mr-2 h-4 w-4" />
                   </Button>
@@ -209,7 +210,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
                 <TableCell>{part.origin}</TableCell>
                 <TableCell className="font-semibold text-primary">{formatCurrency(part.price)}</TableCell>
                 <TableCell>
-                  <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity}</Badge>
+                  <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'} className="text-lg">{part.quantity}</Badge>
                 </TableCell>
                 <TableCell className="flex gap-1">
                   <Button variant="ghost" size="icon" onClick={() => handleEdit(part)} title="تعديل">
@@ -230,22 +231,22 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
         {filteredAndSortedParts.map((part) => (
           <Card key={part.id} className={cn("shadow-lg flex flex-col transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 focus-within:shadow-card-focus", part.quantity <= LOW_STOCK_THRESHOLD && "border-destructive")}>
             <CardHeader>
-              <CardTitle className="flex justify-between items-start">
+              <CardTitle className="flex justify-between items-start text-xl">
                 {part.name}
-                <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'}>{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
+                <Badge variant={part.quantity <= LOW_STOCK_THRESHOLD ? 'destructive' : 'secondary'} className="text-base">{part.quantity} <span className="hidden sm:inline ms-1">متوفر</span></Badge>
               </CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-2 text-base flex-grow">
-                <p><span className="font-semibold text-muted">النوع:</span> {part.type}</p>
-                <p><span className="font-semibold text-muted">الماركة:</span> {part.brand}</p>
-                <p><span className="font-semibold text-muted">المنشأ:</span> {part.origin}</p>
-                <p className="text-lg font-bold mt-2 text-primary">{formatCurrency(part.price)}</p>
+            <CardContent className="grid gap-2 text-lg flex-grow">
+                <p><span className="font-semibold text-muted-foreground">النوع:</span> {part.type}</p>
+                <p><span className="font-semibold text-muted-foreground">الماركة:</span> {part.brand}</p>
+                <p><span className="font-semibold text-muted-foreground">المنشأ:</span> {part.origin}</p>
+                <p className="text-xl font-bold mt-2 text-primary">{formatCurrency(part.price)}</p>
             </CardContent>
             <CardFooter className="flex gap-2 bg-secondary/30 p-2 m-2 rounded-lg">
-              <Button variant="ghost" className="w-full" onClick={() => handleEdit(part)}>
+              <Button variant="ghost" className="w-full text-lg" onClick={() => handleEdit(part)}>
                 <Edit className="ml-2 h-4 w-4" /> تعديل
               </Button>
-              <Button className="w-full" onClick={() => handleOpenSaleDialog(part)} disabled={part.quantity === 0}>
+              <Button className="w-full text-lg" onClick={() => handleOpenSaleDialog(part)} disabled={part.quantity === 0}>
                 <ShoppingCart className="ml-2 h-4 w-4" /> بيع
               </Button>
             </CardFooter>
@@ -255,7 +256,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
 
        {filteredAndSortedParts.length === 0 && (
          <div className="text-center py-10">
-           <p className="text-muted-foreground">
+           <p className="text-muted-foreground text-lg">
              {searchTerm ? "لم يتم العثور على نتائج. حاول بكلمات بحث مختلفة." : "لا توجد قطع غيار حتى الآن."}
            </p>
          </div>
@@ -282,7 +283,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
             </Button>
             <Input
               type="number"
-              className="w-20 text-center text-lg font-bold"
+              className="w-20 text-center text-xl font-bold"
               value={saleQuantity}
               onChange={(e) => setSaleQuantity(Math.max(1, parseInt(e.target.value) || 1))}
               min="1"
