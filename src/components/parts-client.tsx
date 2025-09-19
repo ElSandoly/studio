@@ -150,7 +150,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
     { key: "quantity", label: "الكمية" },
   ];
 
-  const LOW_STOCK_THRESHOLD = 5;
+  const LOW_STOCK_THRESHOLD = 2;
 
   return (
     <div className="space-y-6">
@@ -164,7 +164,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
               placeholder="ابحث عن قطعة..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full rounded-full bg-muted pl-10 md:w-64 lg:w-80"
+              className="w-full rounded-full bg-secondary text-secondary-foreground pl-10 md:w-64 lg:w-80"
               dir="rtl"
             />
           </div>
@@ -176,7 +176,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
       </div>
 
       {/* Desktop Table View */}
-      <Card className="hidden md:block shadow-lg">
+      <Card className="hidden md:block shadow-lg transition-shadow hover:shadow-xl">
         <Table>
           <TableHeader>
             <TableRow>
@@ -193,7 +193,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
           </TableHeader>
           <TableBody>
             {filteredAndSortedParts.map((part) => (
-              <TableRow key={part.id} className={cn(part.quantity <= LOW_STOCK_THRESHOLD && "bg-destructive/10")}>
+              <TableRow key={part.id} className={cn(part.quantity <= LOW_STOCK_THRESHOLD && "bg-destructive/10 hover:bg-destructive/20")}>
                 <TableCell>{part.type}</TableCell>
                 <TableCell>{part.name}</TableCell>
                 <TableCell>{part.brand}</TableCell>
@@ -219,7 +219,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
       {/* Mobile Card View */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:hidden">
         {filteredAndSortedParts.map((part) => (
-          <Card key={part.id} className={cn("shadow-lg flex flex-col", part.quantity <= LOW_STOCK_THRESHOLD && "border-destructive")}>
+          <Card key={part.id} className={cn("shadow-lg flex flex-col transition-all duration-300 hover:shadow-card-hover hover:-translate-y-1 focus-within:shadow-card-focus", part.quantity <= LOW_STOCK_THRESHOLD && "border-destructive")}>
             <CardHeader>
               <CardTitle className="flex justify-between items-start">
                 {part.name}
@@ -227,13 +227,13 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
               </CardTitle>
             </CardHeader>
             <CardContent className="grid gap-2 text-sm flex-grow">
-                <p><span className="font-semibold text-muted-foreground">النوع:</span> {part.type}</p>
-                <p><span className="font-semibold text-muted-foreground">الماركة:</span> {part.brand}</p>
-                <p><span className="font-semibold text-muted-foreground">المنشأ:</span> {part.origin}</p>
-                <p><span className="font-semibold text-muted-foreground">السعر:</span> {part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</p>
+                <p><span className="font-semibold text-muted">النوع:</span> {part.type}</p>
+                <p><span className="font-semibold text-muted">الماركة:</span> {part.brand}</p>
+                <p><span className="font-semibold text-muted">المنشأ:</span> {part.origin}</p>
+                <p className="text-lg font-bold mt-2">{part.price.toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}</p>
             </CardContent>
-            <CardFooter className="flex gap-2">
-              <Button variant="outline" className="w-full" onClick={() => handleEdit(part)}>
+            <CardFooter className="flex gap-2 bg-secondary/30 p-2 m-2 rounded-lg">
+              <Button variant="ghost" className="w-full" onClick={() => handleEdit(part)}>
                 <Edit className="ml-2 h-4 w-4" /> تعديل
               </Button>
               <Button className="w-full" onClick={() => handleOpenSaleDialog(part)} disabled={part.quantity === 0}>
@@ -273,7 +273,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
             </Button>
             <Input
               type="number"
-              className="w-20 text-center text-lg"
+              className="w-20 text-center text-lg font-bold"
               value={saleQuantity}
               onChange={(e) => setSaleQuantity(Math.max(1, parseInt(e.target.value) || 1))}
               min="1"
@@ -283,7 +283,7 @@ const PartsClient: FC<PartsClientProps> = ({ initialParts }) => {
               <Plus className="h-4 w-4" />
             </Button>
           </div>
-          <div className="text-center font-bold text-lg">
+          <div className="text-center font-bold text-xl text-primary">
             الإجمالي: {(salePart?.price ?? 0 * saleQuantity).toLocaleString('ar-EG', { style: 'currency', currency: 'EGP' })}
           </div>
           <AlertDialogFooter>

@@ -5,11 +5,19 @@ import { cn } from "@/lib/utils";
 import { ThemeProvider } from "@/components/theme-provider";
 import Header from "@/components/header";
 import { Toaster } from "@/components/ui/toaster";
+import { Cairo } from "next/font/google";
+
 
 export const metadata: Metadata = {
   title: "مخزون سيارتي",
   description: "إدارة مخزون قطع غيار السيارات",
 };
+
+const cairo = Cairo({
+  subsets: ['arabic'],
+  weight: ['400', '700'],
+  variable: '--font-cairo',
+});
 
 export default function RootLayout({
   children,
@@ -19,13 +27,11 @@ export default function RootLayout({
   return (
     <html lang="ar" dir="rtl" suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-        <link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet" />
       </head>
       <body
         className={cn(
-          "min-h-screen bg-background font-body antialiased"
+          "min-h-screen bg-background font-body antialiased",
+          cairo.variable
         )}
       >
         <ThemeProvider
